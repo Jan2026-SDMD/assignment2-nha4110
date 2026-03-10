@@ -9,9 +9,10 @@ data class Car(
     val name: String,
     val model: String,
     val year: Int,
-    var rating: Float,
+    val rating: Float,
+    val km: Int,
     val costPerDay: Int,
+    val images: List<Int>, // Changed from imageResId to images (List)
     var isFavorite: Boolean = false,
-    var isRented: Boolean = false,
-    val imageResId: Int
+    var isRented: Boolean = false
 ) : Parcelable
