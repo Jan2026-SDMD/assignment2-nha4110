@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="12dp">
+
+    <ImageButton
+        android:id="@+id/btnDetailBack"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@drawable/left_arrow"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/detailSearchView"
+        android:layout_width="0dp"
+        android:layout_height="41dp"
+        android:layout_marginHorizontal="8dp"
+        android:background="@android:drawable/editbox_background"
+        app:iconifiedByDefault="false"
+        app:layout_constraintTop_toTopOf="@id/btnDetailBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnDetailBack"
+        app:layout_constraintStart_toEndOf="@id/btnDetailBack"
+        app:layout_constraintEnd_toStartOf="@+id/tvDetailBalance" />
+
+    <TextView
+        android:id="@+id/tvDetailBalance"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="C: 500"
+        android:textStyle="bold"
+        android:textColor="@color/design_default_color_primary"
+        app:layout_constraintTop_toTopOf="@id/btnDetailBack"
+        app:layout_constraintBottom_toBottomOf="@id/btnDetailBack"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/vpDetailImages"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/detailSearchView" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        app:layout_constraintTop_toBottomOf="@id/vpDetailImages"
+        app:layout_constraintBottom_toTopOf="@+id/llBottomButtons">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDetailName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="32sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvDetailPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20sp"
+                android:textColor="#FF0000"
+                android:layout_marginTop="4dp" />
+
+            <RatingBar
+                android:id="@+id/rbDetailStars"
+                style="?android:attr/ratingBarStyleSmall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:numStars="5"
+                android:stepSize="0.1"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetailSpecs"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:textSize="16sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Rental Duration (Days)"
+                android:layout_marginTop="20dp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderDays"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:valueFrom="1.0"
+                android:valueTo="7.0"
+                android:stepSize="1.0"
+                app:labelBehavior="withinBounds" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/llBottomButtons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <Button
+            android:id="@+id/btnFinalRent"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_weight="1"
+            android:text="CONFIRM RENT" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
