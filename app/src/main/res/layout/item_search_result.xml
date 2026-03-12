@@ -4,43 +4,75 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="4dp"
-    app:cardCornerRadius="12dp">
+    android:layout_margin="6dp"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="4dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="8dp">
+        android:paddingBottom="12dp">
 
         <ImageView
             android:id="@+id/ivSearchThumb"
             android:layout_width="match_parent"
-            android:layout_height="120dp"
+            android:layout_height="110dp"
             android:scaleType="centerCrop"
+            android:contentDescription="@string/desc_car_image"
+            android:background="#F0F0F0"
             app:layout_constraintTop_toTopOf="parent" />
 
         <TextView
             android:id="@+id/tvSearchName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="10dp"
             android:layout_marginTop="8dp"
-            android:layout_marginEnd="4dp"
             android:textStyle="bold"
-            app:layout_constraintEnd_toStartOf="@+id/tvSearchRating"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:ellipsize="end"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/ivSearchThumb" />
+            app:layout_constraintTop_toBottomOf="@id/ivSearchThumb"
+            app:layout_constraintEnd_toStartOf="@+id/barrier" />
+
+        <TextView
+            android:id="@+id/tvSearchYear"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:textSize="12sp"
+            android:textColor="#666666"
+            app:layout_constraintStart_toStartOf="@id/tvSearchName"
+            app:layout_constraintTop_toBottomOf="@id/tvSearchName"
+            app:layout_constraintEnd_toStartOf="@+id/barrier" />
 
         <TextView
             android:id="@+id/tvSearchRating"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
-            android:textColor="#FFD700"
+            android:layout_marginEnd="10dp"
+            android:textColor="#FFB300"
             android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/tvSearchName"
+            android:textSize="13sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@id/tvSearchName" />
+
+        <TextView
+            android:id="@+id/tvSearchPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#E53935"
+            android:textStyle="bold"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="@id/tvSearchRating"
+            app:layout_constraintTop_toBottomOf="@id/tvSearchRating" />
+
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barrier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="start"
+            app:constraint_referenced_ids="tvSearchRating,tvSearchPrice" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

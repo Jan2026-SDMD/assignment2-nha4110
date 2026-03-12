@@ -26,10 +26,9 @@
 
             <TextView
                 android:id="@+id/tvCardCarName"
+                style="@style/CarHeaderStyle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:textSize="26sp"
-                android:textStyle="bold"
                 android:textColor="#FFFFFF"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"

@@ -1,3 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RentACarIntent</string>
+    <string name="app_name">Rent A Car</string>
+
+    <string name="label_balance">C: %1$d</string>
+    <string name="search_hint">Search cars...</string>
+
+    <string name="tab_available">Available</string>
+    <string name="tab_rentals">My Rentals</string>
+    <string name="tab_recommendation">Recommendation</string>
+    <string name="tab_favorites">Favorites</string>
+
+    <string name="btn_rent_vehicle">RENT VEHICLE</string>
+    <string name="btn_view_cancel">VIEW / CANCEL</string>
+    <string name="btn_save_rent">SAVE / RENT</string>
+    <string name="btn_cancel_rental">CANCEL RENTAL</string>
+
+    <string name="desc_back">Go back</string>
+    <string name="desc_next">Next car</string>
+    <string name="desc_prev">Previous car</string>
+    <string name="desc_mode_toggle">Toggle Light/Dark mode</string>
+    <string name="desc_sort_menu">Sort Menu</string>
+    <string name="desc_fav_toggle">Toggle favorite status</string>
+    <string name="desc_car_image">Car image</string>
+
+    <string name="label_duration">Rental Duration (Days)</string>
+    <string name="desc_slider_days">Select number of rental days</string>
+    <string name="status_rented">Currently Rented</string>
+    <string name="price_total">Total: %1$d Credits</string>
+    <string name="car_specs_format">Year: %1$d | KM: %2$d</string>
+    <string name="car_name_format">%1$s %2$s</string>
+
+    <string name="dialog_confirm_title">Confirm Rental</string>
+    <string name="dialog_cancel_title">Return Vehicle</string>
+    <string name="dialog_rate_msg">Please rate this vehicle before returning it.</string>
+    <string name="dialog_rent_msg">Rent %1$s for %2$d days? Total: %3$d credits.</string>
+    <string name="dialog_confirm">Confirm</string>
+    <string name="dialog_back">Go Back</string>
+    <string name="dialog_ok">OK</string>
+
+    <string name="dialog_default_title">Confirm Action</string>
+    <string name="dialog_default_msg">Are you sure you want to proceed?</string>
 </resources>
