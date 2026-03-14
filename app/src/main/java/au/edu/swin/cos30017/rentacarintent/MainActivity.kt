@@ -12,21 +12,24 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.RadioGroup
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SearchView
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import au.edu.swin.cos30017.rentacarintent.databinding.ActivityMainBinding
 import com.google.android.material.tabs.TabLayout
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var currentIndex = 0
     private var allCars = mutableListOf<Car>()
-    private var isShowingRented = false // Track if we are on the "My Rentals" tab
+    private var isShowingRented = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -39,18 +42,13 @@ class MainActivity : AppCompatActivity() {
         setupClickListeners()
     }
 
-    /**
-     * Refreshes the UI every time the user comes back from the Detail Screen
-     */
     override fun onResume() {
         super.onResume()
         refreshCarData()
-        binding.tvBalance.text = String.format("C: %d", DataManager.currentBalance)
+        // Fixed: Use String Resource with placeholder for balance
+        binding.tvBalance.text = getString(R.string.balance_format, DataManager.currentBalance)
     }
 
-    /**
-     * Listen for tab changes on the main screen (Available vs My Rentals)
-     */
     private fun setupHomeTabs() {
         binding.homeTabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
@@ -64,15 +62,14 @@ class MainActivity : AppCompatActivity() {
 
     @SuppressLint("NotifyDataSetChanged")
     private fun refreshCarData() {
-        // Fetch data based on the active tab
         allCars = if (isShowingRented) {
             DataManager.getRentedCars().toMutableList()
         } else {
             DataManager.getAvailableCars().toMutableList()
         }
 
-        // Update the main button text based on context
-        binding.btnRent.text = if (isShowingRented) "VIEW / CANCEL" else "RENT VEHICLE"
+        // Fixed: Use String Resources for button text
+        binding.btnRent.text = if (isShowingRented) getString(R.string.view_cancel) else getString(R.string.rent_vehicle)
 
         setupCarSwiper()
         updateFavoriteIcon()
@@ -88,7 +85,6 @@ class MainActivity : AppCompatActivity() {
     private fun setupCarSwiper() {
         binding.vpCarSwiper.adapter = CarPagerAdapter(allCars)
 
-        // Ensure the swiper stays on the correct index if possible
         if (currentIndex < allCars.size) {
             binding.vpCarSwiper.setCurrentItem(currentIndex, false)
         } else {
@@ -104,9 +100,7 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
-    @SuppressLint("NotifyDataSetChanged")
     private fun setupClickListeners() {
-        // Theme Toggle
         binding.btnModeToggle.setOnClickListener {
             val isDarkMode = AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES
             AppCompatDelegate.setDefaultNightMode(
@@ -114,12 +108,10 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
-        // Sorting Dialog (replaced old PopupMenu)
         binding.btnSearchMenu.setOnClickListener {
             showSortDialog()
         }
 
-        // Favorite Toggle
         binding.btnFavToggle.setOnClickListener {
             if (allCars.isNotEmpty() && currentIndex in allCars.indices) {
                 val car = allCars[currentIndex]
@@ -128,7 +120,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Navigation
         binding.btnNext.setOnClickListener {
             if (allCars.isNotEmpty()) {
                 binding.vpCarSwiper.currentItem = (binding.vpCarSwiper.currentItem + 1) % allCars.size
@@ -142,7 +133,6 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // Main Action Button (Rent or View/Cancel)
         binding.btnRent.setOnClickListener {
             if (allCars.isNotEmpty() && currentIndex in allCars.indices) {
                 val currentCar = allCars[currentIndex]
@@ -150,15 +140,16 @@ class MainActivity : AppCompatActivity() {
                 intent.putExtra("EXTRA_CAR", currentCar)
                 startActivity(intent)
             } else {
-                val msg = if (isShowingRented) "No rentals found" else "No vehicle selected"
-                android.widget.Toast.makeText(this, msg, android.widget.Toast.LENGTH_SHORT).show()
+                val msg = if (isShowingRented) getString(R.string.no_rentals) else getString(R.string.no_selection)
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
             }
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun showSortDialog() {
         val dialogView = layoutInflater.inflate(R.layout.layout_sort_filter, null)
-        val dialog = androidx.appcompat.app.AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setView(dialogView)
             .create()
 
@@ -167,7 +158,6 @@ class MainActivity : AppCompatActivity() {
         val btnReset = dialogView.findViewById<Button>(R.id.btnResetSort)
 
         btnApply.setOnClickListener {
-            // 1. Sort the main swiper list
             when (rgSort.checkedRadioButtonId) {
                 R.id.rbRating -> allCars.sortByDescending { it.rating }
                 R.id.rbYear   -> allCars.sortByDescending { it.year }
@@ -175,7 +165,6 @@ class MainActivity : AppCompatActivity() {
                 else -> return@setOnClickListener
             }
 
-            // 2. Apply the SAME sort to the search results if search is open
             val currentSearchList = (binding.rvSearchContent.adapter as? SearchResultAdapter)?.getCurrentList()?.toMutableList()
             currentSearchList?.let { list ->
                 when (rgSort.checkedRadioButtonId) {
@@ -186,18 +175,17 @@ class MainActivity : AppCompatActivity() {
                 binding.rvSearchContent.adapter = SearchResultAdapter(list)
             }
 
-            // Refresh Main Swiper
             binding.vpCarSwiper.adapter?.notifyDataSetChanged()
             binding.vpCarSwiper.currentItem = 0
 
             dialog.dismiss()
-            android.widget.Toast.makeText(this, "Sorted!", android.widget.Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.sorted_msg), Toast.LENGTH_SHORT).show()
         }
 
         btnReset.setOnClickListener {
-            refreshCarData() // Restores original swiper data
-            if (binding.searchOverlay.visibility == View.VISIBLE) {
-                showRecommendations() // Restores original search data
+            refreshCarData()
+            if (binding.searchOverlay.isVisible) {
+                showRecommendations()
             }
             dialog.dismiss()
         }
@@ -221,8 +209,9 @@ class MainActivity : AppCompatActivity() {
         binding.searchTabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
                 if (tab?.position == 1) {
-                    val favs = DataManager.getFavoriteCars()
-                    binding.rvSearchContent.adapter = SearchResultAdapter(favs)
+                    // Fixed Typo: favorites
+                    val favorites = DataManager.getFavoriteCars()
+                    binding.rvSearchContent.adapter = SearchResultAdapter(favorites)
                 } else {
                     showRecommendations()
                 }
@@ -235,7 +224,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showRecommendations() {
-        // Now shows ALL available cars in the search overlay instead of just 3
         val allAvailable = DataManager.getAvailableCars()
         binding.rvSearchContent.layoutManager = GridLayoutManager(this, 2)
         binding.rvSearchContent.adapter = SearchResultAdapter(allAvailable)
@@ -243,44 +231,44 @@ class MainActivity : AppCompatActivity() {
 
     private fun filterSearch(query: String) {
         val filtered = if (query.isEmpty()) {
-            DataManager.getAvailableCars() // Show all if empty
+            DataManager.getAvailableCars()
         } else {
             DataManager.cars.filter {
                 it.name.contains(query, ignoreCase = true) ||
                         it.model.contains(query, ignoreCase = true)
             }
         }
-        // Update the adapter with the filtered list
         binding.rvSearchContent.adapter = SearchResultAdapter(filtered)
     }
 
     private fun enterSearchMode() {
-        binding.tvBalance.visibility = View.GONE
-        binding.btnSearchBack.visibility = View.VISIBLE
-        binding.btnModeToggle.visibility = View.GONE
-        binding.btnSearchMenu.visibility = View.VISIBLE
-        binding.btnNext.visibility = View.GONE
-        binding.btnPrev.visibility = View.GONE
-        binding.vpCarSwiper.visibility = View.GONE
-        binding.conveyorBelt.visibility = View.GONE
-        binding.homeTabs.visibility = View.GONE // Hide home tabs in search
-        binding.searchOverlay.visibility = View.VISIBLE
+        // Fixed: Using KTX .isVisible
+        binding.tvBalance.isVisible = false
+        binding.btnSearchBack.isVisible = true
+        binding.btnModeToggle.isVisible = false
+        binding.btnSearchMenu.isVisible = true
+        binding.btnNext.isVisible = false
+        binding.btnPrev.isVisible = false
+        binding.vpCarSwiper.isVisible = false
+        binding.conveyorBelt.isVisible = false
+        binding.homeTabs.isVisible = false
+        binding.searchOverlay.isVisible = true
         binding.searchTabs.getTabAt(0)?.select()
         showRecommendations()
     }
 
     private fun exitSearchMode() {
         binding.searchView.clearFocus()
-        binding.tvBalance.visibility = View.VISIBLE
-        binding.btnSearchBack.visibility = View.GONE
-        binding.btnModeToggle.visibility = View.VISIBLE
-        binding.btnSearchMenu.visibility = View.GONE
-        binding.btnNext.visibility = View.VISIBLE
-        binding.btnPrev.visibility = View.VISIBLE
-        binding.vpCarSwiper.visibility = View.VISIBLE
-        binding.conveyorBelt.visibility = View.VISIBLE
-        binding.homeTabs.visibility = View.VISIBLE // Bring home tabs back
-        binding.searchOverlay.visibility = View.GONE
+        binding.tvBalance.isVisible = true
+        binding.btnSearchBack.isVisible = false
+        binding.btnModeToggle.isVisible = true
+        binding.btnSearchMenu.isVisible = false
+        binding.btnNext.isVisible = true
+        binding.btnPrev.isVisible = true
+        binding.vpCarSwiper.isVisible = true
+        binding.conveyorBelt.isVisible = true
+        binding.homeTabs.isVisible = true
+        binding.searchOverlay.isVisible = false
     }
 
     private fun updateFavoriteIcon() {
@@ -299,29 +287,37 @@ class MainActivity : AppCompatActivity() {
             val name: TextView = view.findViewById(R.id.tvCardCarName)
             val info: TextView = view.findViewById(R.id.tvCardCarInfo)
             val rating: TextView = view.findViewById(R.id.tvCardRating)
+
             private val handler = Handler(Looper.getMainLooper())
+
             private val loopRunnable = object : Runnable {
                 override fun run() {
-                    if (layoutPosition != RecyclerView.NO_POSITION && cars.isNotEmpty()) {
-                        val images = cars[layoutPosition].images
-                        val next = (vpInner.currentItem + 1) % images.size
-                        vpInner.setCurrentItem(next, true)
-                        handler.postDelayed(this, 5000)
+                    // Using the legacy 'adapterPosition' which works on older library versions
+                    val pos = this@CarViewHolder.adapterPosition
+
+                    if (pos != RecyclerView.NO_POSITION && pos < cars.size) {
+                        val images = cars[pos].images
+                        if (images.isNotEmpty()) {
+                            val next = (vpInner.currentItem + 1) % images.size
+                            vpInner.setCurrentItem(next, true)
+                            handler.postDelayed(this, 5000)
+                        }
                     }
                 }
             }
+
             fun startLoop() = handler.postDelayed(loopRunnable, 5000)
             fun stopLoop() = handler.removeCallbacks(loopRunnable)
         }
-
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) =
             CarViewHolder(LayoutInflater.from(parent.context).inflate(R.layout.item_car_card, parent, false))
 
         override fun onBindViewHolder(holder: CarViewHolder, position: Int) {
             val car = cars[position]
-            holder.name.text = String.format("%s %s", car.name, car.model)
-            holder.info.text = String.format("%d | %d Credits/Day", car.year, car.costPerDay)
-            holder.rating.text = String.format("★ %.1f", car.rating)
+            // Fixed: Locale and placeholders
+            holder.name.text = String.format(Locale.getDefault(), "%s %s", car.name, car.model)
+            holder.info.text = String.format(Locale.getDefault(), "%d | %d Credits/Day", car.year, car.costPerDay)
+            holder.rating.text = String.format(Locale.getDefault(), "★ %.1f", car.rating)
             holder.vpInner.isUserInputEnabled = false
             holder.vpInner.adapter = ImageSliderAdapter(car.images)
         }
@@ -360,20 +356,11 @@ class MainActivity : AppCompatActivity() {
 
         override fun onBindViewHolder(holder: SearchViewHolder, position: Int) {
             val car = cars[position]
-
-            // 1. Fill Name
             holder.name.text = car.name
+            holder.rating.text = String.format(Locale.getDefault(), "★ %.1f", car.rating)
+            holder.year.text = String.format(Locale.getDefault(), "Model: %d", car.year)
+            holder.price.text = String.format(Locale.getDefault(), "%d Credits", car.costPerDay)
 
-            // 2. Fill Rating with Star
-            holder.rating.text = "★ ${car.rating}"
-
-            // 3. Fill Year (Make sure this exists in your Car class!)
-            holder.year.text = "Model: ${car.year}"
-
-            // 4. Fill Price
-            holder.price.text = "${car.costPerDay} Credits"
-
-            // 5. Fill Image
             if (car.images.isNotEmpty()) {
                 holder.img.setImageResource(car.images[0])
             }

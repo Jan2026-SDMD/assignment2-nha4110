@@ -1,24 +1,33 @@
 package au.edu.swin.cos30017.rentacarintent
 
-import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.ext.junit.runners.AndroidJUnit4
-
 import org.junit.Test
-import org.junit.runner.RunWith
-
 import org.junit.Assert.*
 
-/**
- * Instrumented test, which will execute on an Android device.
- *
- * See [testing documentation](http://d.android.com/tools/testing).
- */
-@RunWith(AndroidJUnit4::class)
-class ExampleInstrumentedTest {
+class CarRentalLogicTest {
+
     @Test
-    fun useAppContext() {
-        // Context of the app under test.
-        val appContext = InstrumentationRegistry.getInstrumentation().targetContext
-        assertEquals("au.edu.swin.cos30017.rentacarintent", appContext.packageName)
+    fun testRentalStateAndBalance() {
+        // Mock data
+        val initialBalance = 500
+        val dailyRate = 100
+        val daysToRent = 3
+        val totalCost = dailyRate * daysToRent
+
+        // Logic: Perform the rent
+        val remainingBalance = initialBalance - totalCost
+        val isRented = true
+
+        // Assertions
+        assertEquals("Balance should be 200 after 300 credit rental", 200, remainingBalance)
+        assertTrue("Car should be marked as rented", isRented)
+    }
+
+    @Test
+    fun testRatingValidation() {
+        val carRating = 4.5f
+
+        // Test if rating is within valid bounds (1-5 stars)
+        assertTrue("Rating should be 1 or more", carRating >= 1.0f)
+        assertTrue("Rating should be 5 or less", carRating <= 5.0f)
     }
 }

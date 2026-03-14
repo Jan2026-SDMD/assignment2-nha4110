@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -11,32 +12,32 @@
         style="@style/CarHeaderStyle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Sort &amp; Filter"
+        android:text="@string/title_sort_filter"
         android:textSize="20sp" />
 
     <RadioGroup
         android:id="@+id/rgSortOptions"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp">
 
         <RadioButton
             android:id="@+id/rbRating"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Rating (High to Low)" />
+            android:text="@string/sort_rating" />
 
         <RadioButton
             android:id="@+id/rbYear"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Year (Newest to Oldest)" />
+            android:text="@string/sort_year" />
 
         <RadioButton
             android:id="@+id/rbCost"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cost (Low to High)" />
+            android:text="@string/sort_cost" />
     </RadioGroup>
 
     <LinearLayout
@@ -53,13 +54,14 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginEnd="8dp"
-            android:text="Reset" />
+            android:text="@string/btn_reset" />
 
         <Button
             android:id="@+id/btnApplySort"
+            style="?attr/borderlessButtonStyle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Apply" />
+            android:text="@string/btn_apply" />
     </LinearLayout>
 </LinearLayout>

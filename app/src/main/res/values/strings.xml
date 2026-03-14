@@ -3,7 +3,7 @@
     <string name="app_name">Rent A Car</string>
 
     <string name="label_balance">C: %1$d</string>
-    <string name="search_hint">Search cars...</string>
+    <string name="search_hint">Search cars..</string>
 
     <string name="tab_available">Available</string>
     <string name="tab_rentals">My Rentals</string>
@@ -23,12 +23,23 @@
     <string name="desc_fav_toggle">Toggle favorite status</string>
     <string name="desc_car_image">Car image</string>
 
+    <string name="desc_prev_image">Show previous image</string>
+    <string name="desc_next_image">Show next image</string>
+    <string name="desc_image_dots">Image indicator dots</string>
+
     <string name="label_duration">Rental Duration (Days)</string>
     <string name="desc_slider_days">Select number of rental days</string>
     <string name="status_rented">Currently Rented</string>
     <string name="price_total">Total: %1$d Credits</string>
     <string name="car_specs_format">Year: %1$d | KM: %2$d</string>
     <string name="car_name_format">%1$s %2$s</string>
+
+    <string name="balance_format">C: %1$d</string>
+    <string name="view_cancel">VIEW / CANCEL</string>
+    <string name="rent_vehicle">RENT VEHICLE</string>
+    <string name="no_rentals">No rentals found</string>
+    <string name="no_selection">No vehicle selected</string>
+    <string name="sorted_msg">Sorted!</string>
 
     <string name="dialog_confirm_title">Confirm Rental</string>
     <string name="dialog_cancel_title">Return Vehicle</string>
@@ -37,6 +48,13 @@
     <string name="dialog_confirm">Confirm</string>
     <string name="dialog_back">Go Back</string>
     <string name="dialog_ok">OK</string>
+
+    <string name="title_sort_filter">Sort &amp; Filter</string>
+    <string name="sort_rating">Rating (High to Low)</string>
+    <string name="sort_year">Year (Newest to Oldest)</string>
+    <string name="sort_cost">Cost (Low to High)</string>
+    <string name="btn_reset">Reset</string>
+    <string name="btn_apply">Apply</string>
 
     <string name="dialog_default_title">Confirm Action</string>
     <string name="dialog_default_msg">Are you sure you want to proceed?</string>

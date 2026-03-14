@@ -20,7 +20,8 @@
         app:layout_constraintTop_toTopOf="@+id/searchView"
         app:layout_constraintBottom_toBottomOf="@+id/searchView"
         app:layout_constraintStart_toStartOf="parent"
-        tools:ignore="RtlSymmetry" />
+        tools:ignore="RtlSymmetry"
+        tools:text="C: 500" />
 
     <ImageButton
         android:id="@+id/btnSearchBack"
@@ -39,7 +40,7 @@
         android:layout_width="264dp"
         android:layout_height="41dp"
         android:layout_marginTop="4dp"
-        android:background="@android:drawable/editbox_background"
+        android:background="@drawable/search_bg"
         app:iconifiedByDefault="false"
         app:queryHint="@string/search_hint"
         app:layout_constraintTop_toTopOf="parent"
@@ -89,8 +90,14 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         app:layout_constraintTop_toBottomOf="@id/conveyorBelt">
-        <com.google.android.material.tabs.TabItem android:text="@string/tab_available" />
-        <com.google.android.material.tabs.TabItem android:text="@string/tab_rentals" />
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tab_available" />
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/tab_rentals" />
     </com.google.android.material.tabs.TabLayout>
 
     <androidx.viewpager2.widget.ViewPager2
@@ -110,15 +117,22 @@
         android:background="?android:attr/windowBackground"
         android:elevation="10dp"
         app:layout_constraintTop_toBottomOf="@id/searchView"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        tools:visibility="gone">
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/searchTabs"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_constraintTop_toTopOf="parent">
-            <com.google.android.material.tabs.TabItem android:text="@string/tab_recommendation" />
-            <com.google.android.material.tabs.TabItem android:text="@string/tab_favorites" />
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_recommendation" />
+            <com.google.android.material.tabs.TabItem
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tab_favorites" />
         </com.google.android.material.tabs.TabLayout>
 
         <androidx.recyclerview.widget.RecyclerView
@@ -157,6 +171,7 @@
         android:id="@+id/btnRent"
         android:layout_width="0dp"
         android:layout_height="60dp"
+        android:layout_marginEnd="8dp"
         android:text="@string/btn_rent_vehicle"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -170,6 +185,7 @@
         android:contentDescription="@string/desc_fav_toggle"
         android:background="?attr/selectableItemBackgroundBorderless"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:ignore="ImageContrast" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
